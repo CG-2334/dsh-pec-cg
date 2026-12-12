@@ -43,6 +43,8 @@
 
 ## Install
 
+> npm 渠道暂未发布；请用下方的 Release 包安装。
+
 **电脑端 · DSH 插件**
 
 ```bash
