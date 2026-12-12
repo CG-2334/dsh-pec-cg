@@ -28,12 +28,9 @@
       "versions": [
         {
           "version": "2.1.0",
-          "publishTimestamp": 1797057424,
+          "publishTimestamp": 1797078672,
           "source": {
-            "type": "git",
-            "url": "https://github.com/gc233402-blip/dsh-pec-cg",
-            "commit": "ef64c5998ad8d20fbff526eb357ce37ae95d75f1",
-            "path": "work"
+            "type": "npm"
           },
           "engines": {
             "dsh": ">=0.2.0"
