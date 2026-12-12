@@ -1,0 +1,60 @@
+{
+  "name": "dsh-pec-cn",
+  "version": "2.1.0",
+  "description": "dsh-PEC 的非官方增强版（fork）：手机网关 + 手机端扫码/拍照/文件上传/排队消息/额度面板 + 请求来源安全加固。基于 dsh-PEC v2.0.6（MIT）。",
+  "license": "MIT",
+  "upstream": {
+    "name": "dsh-pec",
+    "version": "2.0.6",
+    "url": "https://github.com/huajikano/dsh-PEC"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gc233402-blip/dsh-pec-cg.git"
+  },
+  "homepage": "https://github.com/gc233402-blip/dsh-pec-cg#readme",
+  "bugs": {
+    "url": "https://github.com/gc233402-blip/dsh-pec-cg/issues"
+  },
+  "icon": "./icon.svg",
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "web/**",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "README.md",
+    "detail",
+    "screenshots.json"
+  ],
+  "optionalDependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
