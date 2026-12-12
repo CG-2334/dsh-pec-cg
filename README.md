@@ -1,17 +1,65 @@
-# dsh-pec-cn
+<div align="center">
 
-> **非官方修改版（fork）**：基于 [dsh-PEC](https://github.com/huajikano/dsh-PEC) v2.0.6（MIT）二次开发。
-> 原项目版权归 dsh-PEC contributors；本仓库的修改同样以 MIT 发布，见 [LICENSE](LICENSE)。
+<img src="market/icons/dsh-pec-cn.png" width="88" alt="dsh-PEC">
 
-把手机接到电脑上的 DeepSeek Harness：配对后在手机上操控会话、模型、权限、文件与终端。
-本版在 2.0.6 基础上增加了手机端界面重做、扫码配对、拍照/相册/文件上传、排队消息管理、
-请求来源安全加固等改动。
+# dsh-PEC 增强版
+
+**把手机变成电脑上 DeepSeek Harness 的第二块屏幕。**
+
+扫码配对 · 拍照/文件直接上传 · 任务运行中排队插话 · 流式输出时打字不被打断
+
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square)
+![Node](https://img.shields.io/badge/Node-%5E22.19%20%7C%20%E2%89%A524-339933?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+![Upstream](https://img.shields.io/badge/upstream-dsh--PEC%20v2.0.6-8A2BE2?style=flat-square)
+
+</div>
 
 <img src="work/detail/assets/market/hero.png" alt="手机端：对话、排队消息、图片上传" width="100%">
 
+> **非官方修改版（fork）**：基于 [dsh-PEC](https://github.com/huajikano/dsh-PEC) v2.0.6（MIT）二次开发，
+> 与上游作者无关。原项目版权归 dsh-PEC contributors，本仓库修改同样以 MIT 发布。
+
+---
+
+## 为什么用它
+
+- **不用守在电脑前**：在沙发上、床上、会议室里继续电脑上的会话，模型、权限、文件都还是电脑上那一套。
+- **拍一下就丢给 agent**：白板、纸质材料、屏幕截图，拍照或从相册选，图片在手机端先压缩再发，不会撑爆请求体。
+- **长任务不干等**：agent 正在跑，你可以先把下一步排进「下轮 / 本步」，或直接插话，不用等它结束。
+- **打字不被打断**：流式输出时工具调用不停地刷屏，输入框和中文输入法组词也不会被重置 —— 这是本版专门修的。
+- **只连你自己的电脑**：令牌保存在电脑本地，无第三方中转；走局域网、Tailscale 或自建隧道都行。
+
+## 界面
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="work/detail/assets/market/pairing.png" width="280" alt="扫码配对"><br><sub><b>扫码配对</b> · 地址与一次性配对码一起填好</sub></td>
+<td align="center" width="50%"><img src="work/detail/assets/market/sessions.png" width="280" alt="会话列表"><br><sub><b>会话列表</b> · 按工作区分组、搜索、运行状态</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="work/detail/assets/market/chat.png" width="280" alt="聊天"><br><sub><b>完整对话</b> · Markdown、代码、统计条、复制朗读</sub></td>
+<td align="center"><img src="work/detail/assets/market/attach.png" width="280" alt="添加图片或文件"><br><sub><b>拍照 / 相册 / 文件</b> · 单个文件最大 25MB</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="work/detail/assets/market/upload.png" width="280" alt="图片已就绪"><br><sub><b>图片先压缩再发</b> · 多张一起排队</sub></td>
+<td align="center"><img src="work/detail/assets/market/queue.png" width="280" alt="排队消息"><br><sub><b>排队插话</b> · 下轮 / 本步，可编辑删除</sub></td>
+</tr>
+</table>
+
+## 快速开始
+
+```bash
+# 1. 电脑端：解压发布包，放进 DSH profile 的 plugins 目录（或「安装本地目录」）
+# 2. 启用插件 → 打开「设置 → 手机连接」，拿到二维码 / 6 位配对码
+# 3. 手机：dsh-PEC App 扫码（或浏览器打开面板上的地址）→ 确认 → 连接
+```
+
+完整图文步骤、三种配对方式、上传与排队的用法、常见问题，见 **[USAGE.md](USAGE.md)**。
+
 ## 功能
 
-- **扫码配对**：电脑设置面板显示二维码，手机 App 内直接扫码，自动填地址与配对码并连接
+- **扫码配对**：电脑设置面板显示二维码，手机 App 内扫码，自动填地址与配对码并连接
 - **手机端界面**：按 DeepSeek App 风格重做（会话分组、搜索、聊天、排队消息、动效）
 - **图片与文件**：拍照、连拍（逐张）、相册多选、PDF/文档上传（图片自动压缩）
 - **排队消息**：运行中可排队、查看、编辑、删除、插话发送
@@ -21,7 +69,7 @@
 ## 环境要求
 
 - 电脑：DeepSeek Harness（DSH）桌面版，能加载第三方插件（已在 0.2.x 上验证）
-- 手机：Android（可选，用本项目的 APK，或用浏览器打开手机端页面）
+- 手机：Android 8.0+（可选，用本项目的 APK；也可以直接用手机浏览器打开手机端页面）
 - 可选：Tailscale（异地访问）；cloudflared（Cloudflare 隧道，需自行配置并在插件配置加入域名）
 
 ## 安装（插件）
@@ -29,7 +77,7 @@
 1. 解压发布包（`dsh-pec-cn-2.1.0.zip`）得到 `dsh-pec-cn/` 目录；
 2. DSH 桌面版 →「插件管理」→「安装本地目录」→ 选中该目录；
 3. 启用插件，打开「设置 → 手机连接」，记下二维码（或 6 位配对码）；
-4. 手机扫码配对（或手动输入地址 + 配对码）。
+4. 手机扫码配对，或在 App / 浏览器里手动输入地址 + 配对码。
 
 **不要和官方 `dsh-pec` 同时启用**：两者都监听 7317 端口，只能二选一；本包在发布时会把插件身份改成 `dsh-pec-cn`。
 
@@ -40,14 +88,6 @@
 - **与官方 `cc-dsh` 包名相同但签名不同**：装了官方版必须先卸载，卸载会丢失配对状态，需要重新扫码；
 - 首次点「扫一扫」会申请相机权限（仅扫码时使用）；
 - 扫码依赖本插件的 `/api/pairing/qr` 接口，配官方 2.0.6 时没有二维码，只能手输地址 + 6 位码。
-
----
-
-## 使用教程
-
-图文步骤（扫码配对、上传图片/文件、排队消息、常见问题）见 **[USAGE.md](USAGE.md)**。
-
----
 
 ## 隐私与数据流
 
