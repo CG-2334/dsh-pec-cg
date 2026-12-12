@@ -1,9 +1,7 @@
 手机端这次从「看会话」推进到「干活」：拍照、相册、文件直接发到电脑；任务跑着也能排队插话；
 扫码即配对。同时修掉了流式输出时打字被打断的老问题，并收紧了网关与 Android 壳的安全边界。
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/chat.png" width="360" alt="手机端聊天页">
-</p>
+![dsh-PEC 手机端](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/hero.png)
 
 ## Highlights
 
@@ -13,10 +11,7 @@
 - 图片先在手机端压缩再上传，不会撑爆网关 2MB 的请求体上限
 - 附件在电脑端生成回执，随消息一起发给当前会话
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/attach.png" width="360" alt="添加图片或文件">
-  <img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/upload.png" width="360" alt="图片已就绪">
-</p>
+![拍照、相册、文件上传](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/feature-upload.png)
 
 ### 💬 任务跑着，也能继续说话
 
@@ -24,9 +19,7 @@
 - 可展开查看、编辑、删除，或「插话发送」插到当前步骤之后
 - 停止按钮就在手边，随时打断
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/queue.png" width="360" alt="排队消息">
-</p>
+![排队消息](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/feature-queue.png)
 
 ### 📱 配对和日常使用
 
@@ -34,10 +27,7 @@
 - 会话按工作区分组、支持搜索、显示运行状态与草稿标记
 - 深浅色跟随系统，字号可调
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/pairing.png" width="300" alt="扫码配对">
-  <img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/sessions.png" width="300" alt="会话列表">
-</p>
+![扫码配对与会话列表](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/feature-pairing.png)
 
 ## Fixed
 
