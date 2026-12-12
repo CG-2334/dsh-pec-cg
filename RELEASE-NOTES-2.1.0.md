@@ -36,6 +36,11 @@
 - **网关** —— 只读路由补上方法白名单（PUT / TRACE / PATCH 不再返回 200）；超过 2MB 的请求体统一返回 413，不再直接断开连接；`/api/debug/*` 默认关闭。
 - **Android 壳 1.3.2** —— JS Bridge 增加来源校验；TLS 首次连接改为指纹确认，不再静默信任；深链 host 精确匹配；跨域下载与外部链接不再外带令牌；禁止混合内容。
 
+## Get started
+
+第一次用？按 **[使用教程 USAGE.md](https://github.com/gc233402-blip/dsh-pec-cg/blob/main/USAGE.md)** 走一遍：
+电脑端启用插件 → 手机扫码（或手输地址 + 6 位码）→ 日常使用与常见问题。
+
 ## Install
 
 **电脑端 · DSH 插件**

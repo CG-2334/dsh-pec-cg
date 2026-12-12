@@ -7,6 +7,8 @@
 本版在 2.0.6 基础上增加了手机端界面重做、扫码配对、拍照/相册/文件上传、排队消息管理、
 请求来源安全加固等改动。
 
+<img src="work/detail/assets/market/hero.png" alt="手机端：对话、排队消息、图片上传" width="100%">
+
 ## 功能
 
 - **扫码配对**：电脑设置面板显示二维码，手机 App 内直接扫码，自动填地址与配对码并连接
@@ -39,6 +41,14 @@
 - 首次点「扫一扫」会申请相机权限（仅扫码时使用）；
 - 扫码依赖本插件的 `/api/pairing/qr` 接口，配官方 2.0.6 时没有二维码，只能手输地址 + 6 位码。
 
+---
+
+## 使用教程
+
+图文步骤（扫码配对、上传图片/文件、排队消息、常见问题）见 **[USAGE.md](USAGE.md)**。
+
+---
+
 ## 隐私与数据流
 
 - 配对令牌、恢复码、设备列表只保存在电脑本地（`DSH_HOME/dsh-pec/state.json`）；
@@ -61,4 +71,4 @@
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)；第三方组件见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+MIT，见 [LICENSE](LICENSE)。基于 dsh-PEC v2.0.6（MIT），第三方许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
