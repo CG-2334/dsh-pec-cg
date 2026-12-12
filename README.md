@@ -74,7 +74,13 @@
 
 ## 安装（插件）
 
-> 通过 npm 一行安装（`dsh plugin add dsh-pec-cn`）暂未开放，请先下载下方 Release 包安装。
+**方式一：npm（推荐）**
+
+```bash
+dsh plugin add dsh-pec-cn
+```
+
+**方式二：下载 Release 包**
 
 
 1. 解压发布包（`dsh-pec-cn-2.1.0.zip`）得到 `dsh-pec-cn/` 目录；
