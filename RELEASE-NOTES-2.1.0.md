@@ -43,7 +43,13 @@
 
 ## Install
 
-> npm 渠道暂未发布；请用下方的 Release 包安装。
+**npm（推荐）**
+
+```bash
+dsh plugin add dsh-pec-cn
+```
+
+**下载 Release 包**
 
 **电脑端 · DSH 插件**
 
