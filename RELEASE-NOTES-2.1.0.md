@@ -71,8 +71,8 @@
 <summary>SHA-256（点击展开）</summary>
 
 ```
-e70c603409c2e2bedb55c0a39dd5527e2b7e1a4a5d97fea497c87ad8a1381474  dsh-pec-cn-2.1.0.zip
-ddd519f1e4bc66f7acaa091cbb18689a969cdbdf0269c07f3555eba556fbb23b  dsh-pec-cn-2.1.0.tgz
+cf4a482241699bc733ba1877c62d1265675db27f3c84b0147278d6602d1628d1  dsh-pec-cn-2.1.0.zip
+1b7ca34d0338fe129506589b32d0ff6bbd5d7ba9113f8d9bde6c9453e175ca5f  dsh-pec-cn-2.1.0.tgz
 e57184077fba713a50e6c5abe6363025a338d487d9c40a50cb1d44fc00c93b69  cc-dsh-1.3.2.apk
 ```
 
