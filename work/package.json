@@ -10,11 +10,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gc233402-blip/dsh-pec-cg.git"
+    "url": "git+https://github.com/CG-2334/dsh-pec-cg.git"
   },
-  "homepage": "https://github.com/gc233402-blip/dsh-pec-cg#readme",
+  "homepage": "https://github.com/CG-2334/dsh-pec-cg#readme",
   "bugs": {
-    "url": "https://github.com/gc233402-blip/dsh-pec-cg/issues"
+    "url": "https://github.com/CG-2334/dsh-pec-cg/issues"
   },
   "icon": "./icon.svg",
   "type": "module",

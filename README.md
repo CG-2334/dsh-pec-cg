@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/market/icons/dsh-pec-cn.png" width="88" alt="dsh-PEC">
+<img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/market/icons/dsh-pec-cn.png" width="88" alt="dsh-PEC">
 
 # dsh-PEC 增强版
 
@@ -15,7 +15,7 @@
 
 </div>
 
-<img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/hero.png" alt="手机端：对话、排队消息、图片上传" width="100%">
+<img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/hero.png" alt="手机端：对话、排队消息、图片上传" width="100%">
 
 > **非官方修改版（fork）**：基于 [dsh-PEC](https://github.com/huajikano/dsh-PEC) v2.0.6（MIT）二次开发，
 > 与上游作者无关。原项目版权归 dsh-PEC contributors，本仓库修改同样以 MIT 发布。
@@ -34,16 +34,16 @@
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/pairing.png" width="280" alt="扫码配对"><br><sub><b>扫码配对</b> · 地址与一次性配对码一起填好</sub></td>
-<td align="center" width="50%"><img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/sessions.png" width="280" alt="会话列表"><br><sub><b>会话列表</b> · 按工作区分组、搜索、运行状态</sub></td>
+<td align="center" width="50%"><img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/pairing.png" width="280" alt="扫码配对"><br><sub><b>扫码配对</b> · 地址与一次性配对码一起填好</sub></td>
+<td align="center" width="50%"><img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/sessions.png" width="280" alt="会话列表"><br><sub><b>会话列表</b> · 按工作区分组、搜索、运行状态</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/chat.png" width="280" alt="聊天"><br><sub><b>完整对话</b> · Markdown、代码、统计条、复制朗读</sub></td>
-<td align="center"><img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/attach.png" width="280" alt="添加图片或文件"><br><sub><b>拍照 / 相册 / 文件</b> · 单个文件最大 25MB</sub></td>
+<td align="center"><img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/chat.png" width="280" alt="聊天"><br><sub><b>完整对话</b> · Markdown、代码、统计条、复制朗读</sub></td>
+<td align="center"><img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/attach.png" width="280" alt="添加图片或文件"><br><sub><b>拍照 / 相册 / 文件</b> · 单个文件最大 25MB</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/upload.png" width="280" alt="图片已就绪"><br><sub><b>图片先压缩再发</b> · 多张一起排队</sub></td>
-<td align="center"><img src="https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/queue.png" width="280" alt="排队消息"><br><sub><b>排队插话</b> · 下轮 / 本步，可编辑删除</sub></td>
+<td align="center"><img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/upload.png" width="280" alt="图片已就绪"><br><sub><b>图片先压缩再发</b> · 多张一起排队</sub></td>
+<td align="center"><img src="https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/queue.png" width="280" alt="排队消息"><br><sub><b>排队插话</b> · 下轮 / 本步，可编辑删除</sub></td>
 </tr>
 </table>
 

@@ -20,10 +20,10 @@
         "en": "Phone gateway for DSH: QR pairing, session/model control, photo & file uploads and queued follow-ups while a turn runs, with request-origin hardening."
       },
       "icon": "icons/dsh-pec-cn.png",
-      "author": "gc233402-blip",
-      "homepage": "https://github.com/gc233402-blip/dsh-pec-cg#readme",
+      "author": "CG-2334",
+      "homepage": "https://github.com/CG-2334/dsh-pec-cg#readme",
       "repository": {
-        "url": "https://github.com/gc233402-blip/dsh-pec-cg"
+        "url": "https://github.com/CG-2334/dsh-pec-cg"
       },
       "versions": [
         {

@@ -1,7 +1,7 @@
 手机端这次从「看会话」推进到「干活」：拍照、相册、文件直接发到电脑；任务跑着也能排队插话；
 扫码即配对。同时修掉了流式输出时打字被打断的老问题，并收紧了网关与 Android 壳的安全边界。
 
-![dsh-PEC 手机端](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/hero.png)
+![dsh-PEC 手机端](https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/hero.png)
 
 ## Highlights
 
@@ -11,7 +11,7 @@
 - 图片先在手机端压缩再上传，不会撑爆网关 2MB 的请求体上限
 - 附件在电脑端生成回执，随消息一起发给当前会话
 
-![拍照、相册、文件上传](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/feature-upload.png)
+![拍照、相册、文件上传](https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/feature-upload.png)
 
 ### 💬 任务跑着，也能继续说话
 
@@ -19,7 +19,7 @@
 - 可展开查看、编辑、删除，或「插话发送」插到当前步骤之后
 - 停止按钮就在手边，随时打断
 
-![排队消息](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/feature-queue.png)
+![排队消息](https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/feature-queue.png)
 
 ### 📱 配对和日常使用
 
@@ -27,7 +27,7 @@
 - 会话按工作区分组、支持搜索、显示运行状态与草稿标记
 - 深浅色跟随系统，字号可调
 
-![扫码配对与会话列表](https://cdn.jsdelivr.net/gh/gc233402-blip/dsh-pec-cg@main/work/detail/assets/market/feature-pairing.png)
+![扫码配对与会话列表](https://cdn.jsdelivr.net/gh/CG-2334/dsh-pec-cg@main/work/detail/assets/market/feature-pairing.png)
 
 ## Fixed
 
@@ -42,7 +42,7 @@
 
 ## Get started
 
-第一次用？按 **[使用教程 USAGE.md](https://github.com/gc233402-blip/dsh-pec-cg/blob/main/USAGE.md)** 走一遍：
+第一次用？按 **[使用教程 USAGE.md](https://github.com/CG-2334/dsh-pec-cg/blob/main/USAGE.md)** 走一遍：
 电脑端启用插件 → 手机扫码（或手输地址 + 6 位码）→ 日常使用与常见问题。
 
 ## Install
@@ -83,8 +83,8 @@ dsh plugin add dsh-pec-cn
 <summary>SHA-256（点击展开）</summary>
 
 ```
-fcfcd97395083c4e547bbaef6b6f734ce96d0cfbdc4b733ec6b2471e6f9897a5  dsh-pec-cn-2.1.1.zip
-e37e1ab2ed25f6ed1c59321c7079673b6d9206fed948958ef204ca45f58e9875  dsh-pec-cn-2.1.1.tgz
+231b7c3e7bb6aad175cb57e9a149fa7516e54206d77485790ebc5ee072d066cf  dsh-pec-cn-2.1.1.zip
+d58ad9a4a44e5766b33705d780b44f5c95dca9f5d7253b080ef7b7820eebc879  dsh-pec-cn-2.1.1.tgz
 3c157ffe05ac9d896d52a3abcdacccb0e125755918c533ed94954c10e13574a2  cc-dsh-1.3.3.apk
 ```
 
@@ -102,6 +102,6 @@ APK 签名（SHA-256）：`3e003680256c897fe1c3c508cf5f137b792b145496607ed68a63e
 ---
 
 非官方增强版（fork），基于 [dsh-PEC](https://github.com/huajikano/dsh-PEC) v2.0.6（MIT），与上游作者无关。
-问题请提到 [Issues](https://github.com/gc233402-blip/dsh-pec-cg/issues) ·
-[LICENSE](https://github.com/gc233402-blip/dsh-pec-cg/blob/main/LICENSE) ·
-[THIRD-PARTY-NOTICES](https://github.com/gc233402-blip/dsh-pec-cg/blob/main/THIRD-PARTY-NOTICES.md)
+问题请提到 [Issues](https://github.com/CG-2334/dsh-pec-cg/issues) ·
+[LICENSE](https://github.com/CG-2334/dsh-pec-cg/blob/main/LICENSE) ·
+[THIRD-PARTY-NOTICES](https://github.com/CG-2334/dsh-pec-cg/blob/main/THIRD-PARTY-NOTICES.md)
