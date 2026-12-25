@@ -22,7 +22,7 @@ const DEFAULTS = {
   host: '0.0.0.0',
   autoPair: true,
   discovery: true,
-  allowFirstPair: true,
+  allowFirstPair: false,
   // Extra trusted names/origins for a reverse proxy or tunnel, e.g.
   // allowedHosts: ['pec.example.com'], allowedOrigins: ['https://pec.example.com'].
   allowedHosts: [],
@@ -45,7 +45,7 @@ export function apply(ctx, config = {}) {
       host: String(options.host || DEFAULTS.host),
       autoPair: options.autoPair !== false,
       discovery: options.discovery !== false,
-      allowFirstPair: options.allowFirstPair !== false,
+      allowFirstPair: options.allowFirstPair === true,
       allowedHosts: Array.isArray(options.allowedHosts) ? options.allowedHosts : [],
       allowedOrigins: Array.isArray(options.allowedOrigins) ? options.allowedOrigins : [],
       allowNullOrigin: options.allowNullOrigin === true,

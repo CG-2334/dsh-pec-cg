@@ -16,3 +16,7 @@ node tests/web/composer-input.test.mjs # 手机端输入不被打断（需 Chrom
 node tests/release/smoke-package.mjs   # 发布包冒烟
 bash tests/device/p2-pair.sh           # 真机配对（需 adb + 手机）
 ```
+
+# 2.1.1 新增
+node tests/security/first-pair-default.mjs   # 首次配对默认必须用配对码
+node tests/web/approval-resume.test.mjs      # 后台/重连后授权提示恢复（需 Chrome）

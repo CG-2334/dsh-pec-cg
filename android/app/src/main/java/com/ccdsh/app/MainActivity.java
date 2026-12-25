@@ -267,7 +267,7 @@ public class MainActivity extends Activity {
         urlInput.setTag("url");
         column.addView(urlInput, lp(0, 6));
 
-        TextView codeLabel = text("③ 配对码（第一次配对可留空）", 13, R.color.dsh_text_tertiary, true);
+        TextView codeLabel = text("③ 配对码（电脑上显示的 6 位）", 13, R.color.dsh_text_tertiary, true);
         codeLabel.setPadding(0, dp(16), 0, dp(4));
         column.addView(codeLabel);
 
@@ -289,7 +289,7 @@ public class MainActivity extends Activity {
         connect.setOnClickListener(v -> connectFromSetup());
         column.addView(connect, lp(0, 18));
 
-        TextView hint = text("第一次配对不用输码：只要手机和电脑在同一 Wi-Fi（或都连了 Tailscale），点“连接”就能进。以后再加手机才需要电脑上显示的 6 位码。", 12, R.color.dsh_text_tertiary, false);
+        TextView hint = text("输入电脑「设置 → 手机连接」里显示的 6 位配对码，或用“扫一扫”扫电脑上的二维码。每台手机首次连接都需要配对码。", 12, R.color.dsh_text_tertiary, false);
         hint.setPadding(0, dp(14), 0, 0);
         column.addView(hint);
 
@@ -380,7 +380,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (!code.isEmpty() && code.length() != 6) {
-            setupMessage.setText("配对码是 6 位数字；第一次配对可以留空直接连接");
+            setupMessage.setText("配对码是 6 位数字，请填电脑上显示的配对码");
             return;
         }
         setupConnect.setEnabled(false);

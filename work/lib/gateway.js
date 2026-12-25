@@ -728,12 +728,12 @@ export class Gateway {
       if (!this.#pairRateAllowed(req)) return sendJson(res, 429, { error: 'too-many-attempts' })
       const body = await readJson(req)
       const result = this.state.pair(body.code, body.name, {
-        // First pairing from a private network (home Wi-Fi / Tailscale) needs no
-        // code: there is nothing to protect yet and the phone just found this PC.
+        // Explicit opt-in only (off by default): allow an unpaired device on a
+        // private network to claim the very first pairing without the code.
         // A tunnel forwards the client through loopback, so a proxied request
-        // must never get that free pass.
+        // never gets that free pass.
         allowFirstPair:
-          this.options.allowFirstPair !== false &&
+          this.options.allowFirstPair === true &&
           !proxied &&
           isPrivateAddress(req.socket.remoteAddress),
         platform: body.platform || '',
@@ -1299,6 +1299,13 @@ export class Gateway {
       res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
     }
     send('hello', { sessionId, from: url.searchParams.get('from') || null })
+    // Replay the current alert state on every stream open. The onChange
+    // broadcast only reaches streams that are open *at that moment*: a phone
+    // that was backgrounded (WebView suspended, socket dropped) or was sitting
+    // on the session list missed the approval event entirely and never saw it
+    // after reconnecting, even though the request was still pending.
+    send('approvals', this.approvals.snapshot())
+    send('questions', this.questions.snapshot())
 
     const stream = { send, sessionId }
     this.streams.add(stream)

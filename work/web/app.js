@@ -379,7 +379,7 @@ function renderPairing(message = '') {
   const input = el('input', {
     id: 'pair-code',
     class: 'pair-input',
-    placeholder: '留空直接连接',
+    placeholder: '电脑上显示的 6 位配对码',
     inputmode: 'numeric',
     autocomplete: 'one-time-code',
     autocapitalize: 'off',
@@ -408,14 +408,14 @@ function renderPairing(message = '') {
     input.value = ''
     input.classList.toggle('mono', next)
     input.setAttribute('maxlength', next ? '23' : '6')
-    input.placeholder = next ? '0000-0000-0000-0000' : '留空直接连接'
+    input.placeholder = next ? '0000-0000-0000-0000' : '电脑上显示的 6 位配对码'
     input.inputMode = next ? 'text' : 'numeric'
     input.setAttribute('autocomplete', next ? 'off' : 'one-time-code')
     label.textContent = next ? '16 位恢复码' : '6 位配对码'
     lead.textContent = next
       ? '令牌丢了也能回来：输入此前保存的 16 位恢复码，不用再回到电脑前。'
-      : '第一次配对不用输码。手机和电脑在同一个 Wi-Fi（或都连着 Tailscale）时，留空直接连接。'
-    hint.textContent = next ? '16 位，形如 1234-5678-9012-3456；用一次就会换新。' : '留空 = 同一 Wi-Fi 下直接连接。'
+      : '输入电脑上显示的 6 位配对码；也可以直接扫电脑设置面板上的二维码。'
+    hint.textContent = next ? '16 位，形如 1234-5678-9012-3456；用一次就会换新。' : '在电脑「设置 → 手机连接」里查看配对码；扫二维码会自动填入。'
     button.textContent = next ? '用恢复码连接' : '连接'
     error.textContent = ''
   }
@@ -449,7 +449,7 @@ function renderPairing(message = '') {
     if (button.disabled) return
     const code = recoveryMode ? '' : input.value.trim()
     if (!recoveryMode && code && code.length !== 6) {
-      error.textContent = '配对码是 6 位数字；第一次配对也可以留空直接连接。'
+      error.textContent = '配对码是 6 位数字，请填电脑上显示的配对码。'
       return
     }
     if (recoveryMode && input.value.trim().length < 12) {
@@ -641,12 +641,18 @@ function renderSessions() {
 
   // Replace, never append: this view re-renders on every keystroke and on the
   // 15s refresh, and appending stacked whole screens on top of each other.
+  // A pending approval/question is the one thing that must never be hidden
+  // behind a screen: show it on the session list too, not only inside a chat.
+  const approval = approvalStrip()
+  const questions = questionStrip()
   app.replaceChildren(
     topbar('dsh-PEC', (tunnelActive(state.health) ? '☁ 异地入口开启 · ' : '') + (state.server?.name || '已连接'), {
       right: [
         el('button', { class: 'icon-btn', 'aria-label': '刷新', title: '刷新', onclick: () => boot() }, [svg(ICON.refresh)]),
       ],
     }),
+    approval || '',
+    questions || '',
     list,
     el('button', { class: 'fab', onclick: newSession }, [svg(ICON.plus, 18), '新会话']),
   )
@@ -2847,6 +2853,94 @@ function approvalStrip() {
   ])
 }
 
+/* ------------------------------------------------------------ alerts (approvals/questions) */
+
+/**
+ * The phone is often backgrounded while a turn runs: Android pauses the WebView
+ * and the SSE socket dies, so the `approvals`/`questions` push that fired in the
+ * meantime is never delivered. Every resume and a cheap periodic poll therefore
+ * re-read the alert snapshots over HTTP and repaint what is still pending.
+ */
+function pendingApprovals(snapshot) {
+  return Array.isArray(snapshot?.pending) ? snapshot.pending : []
+}
+
+function approvalSnapshotKey(snapshot) {
+  const ids = pendingApprovals(snapshot).map((item) => item.id).join(',')
+  return `${ids}|${snapshot?.armedUntil || 0}|${snapshot?.forced ? '1' : '0'}`
+}
+
+function questionSnapshotKey(snapshot) {
+  const list = Array.isArray(snapshot?.pending) ? snapshot.pending : []
+  return list.map((item) => item.id).join(',')
+}
+
+/**
+ * Apply fresh alert snapshots to state. Returns which of the two actually
+ * changed, so callers only repaint when needed (keeps typing undisturbed).
+ */
+function applyAlerts(approvals, questions, { announce = false } = {}) {
+  const changed = { approvals: false, questions: false }
+  if (approvals && typeof approvals === 'object') {
+    const beforeKey = approvalSnapshotKey(state.approvals)
+    const beforeCount = pendingApprovals(state.approvals).length
+    state.approvals = approvals
+    changed.approvals = approvalSnapshotKey(approvals) !== beforeKey
+    const pending = pendingApprovals(approvals)
+    if (announce && changed.approvals && pending.length > beforeCount) {
+      toast(`电脑上在等你批准：${pending[pending.length - 1].title || pending[pending.length - 1].tool || '工具调用'}`)
+    }
+  }
+  if (questions && typeof questions === 'object') {
+    const beforeKey = questionSnapshotKey(state.questions)
+    const beforeCount = (state.questions?.pending || []).length
+    state.questions = questions
+    changed.questions = questionSnapshotKey(questions) !== beforeKey
+    const pending = questions.pending || []
+    if (announce && changed.questions && pending.length > beforeCount) {
+      toast('电脑上在等你回答一个问题')
+    }
+  }
+  return changed
+}
+
+/** Repaint the alert UI for whichever screen is showing, without touching the composer. */
+function syncAlertUi(changed) {
+  if (state.view === 'sessions') {
+    if (changed.approvals || changed.questions) renderSessions()
+    return
+  }
+  if (state.view !== 'chat' || !state.current) return
+  if (changed.questions) {
+    // Question cards carry inputs/drafts; the same rule as the SSE listener:
+    // only a change of which question is open needs a repaint.
+    render()
+    return
+  }
+  if (!changed.approvals) return
+  const fresh = approvalStrip()
+  const old = document.querySelector('.approval-strip')
+  if (fresh && old) old.replaceWith(fresh)
+  else if (fresh) render()
+  else if (old) old.remove()
+}
+
+let alertsBusy = false
+async function refreshAlerts({ announce = false } = {}) {
+  if (alertsBusy) return
+  alertsBusy = true
+  try {
+    const [approvals, questions] = await Promise.all([
+      api('/api/approvals').catch(() => null),
+      api('/api/questions').catch(() => null),
+    ])
+    const changed = applyAlerts(approvals, questions, { announce })
+    syncAlertUi(changed)
+  } finally {
+    alertsBusy = false
+  }
+}
+
 /* ---------------------------------------------------------------- questions */
 
 /**
@@ -3084,12 +3178,8 @@ function openStream(sessionId) {
   })
   stream.addEventListener('approvals', (event) => {
     try {
-      state.approvals = JSON.parse(event.data)
-      if (state.view === 'chat') {
-        const strip = document.querySelector('.approval-strip')
-        if (strip) strip.replaceWith(approvalStrip() || el('div'))
-        else render()
-      }
+      const changed = applyAlerts(JSON.parse(event.data), null, { announce: true })
+      syncAlertUi(changed)
     } catch {}
   })
   stream.addEventListener('error', () => {
@@ -4978,19 +5068,60 @@ boot()
 // Automated UI tests drive the render path directly (the same one a stream frame
 // takes). The hook exists only with ?test=1, so a paired phone never sees it.
 if (new URLSearchParams(location.search).get('test') === '1') {
-  window.__ccdshTest = { render, state, openSession, closeStream }
+  window.__ccdshTest = { render, state, openSession, closeStream, refreshAlerts, resumeFromBackground }
 }
+
+let resumePromise = null
+/**
+ * Coming back from the background. Android freezes the WebView (and with it
+ * the SSE socket): an approval raised in the meantime was never pushed, and the
+ * page had no way to know about it. Re-read the alert snapshots over HTTP and
+ * reopen the stream so the gateway replays its current approvals/questions.
+ * Coalesced only while a resume is in flight: visibilitychange/focus/pageshow
+ * can fire for one return, but a later real return must never be skipped.
+ */
+function resumeFromBackground() {
+  if (document.hidden) return Promise.resolve()
+  if (resumePromise) return resumePromise
+  resumePromise = runResume().catch(() => {}).finally(() => { resumePromise = null })
+  return resumePromise
+}
+
+async function runResume() {
+  refreshGoalActivation()
+  await refreshAlerts({ announce: true })
+  if (state.view === 'chat' && state.current?.id) {
+    // A fresh connection also replays approvals/questions from the gateway.
+    openStream(state.current.id)
+  } else if (state.view === 'sessions') {
+    try {
+      const bootstrap = await api('/api/bootstrap')
+      state.sessions = bootstrap.sessions?.items || state.sessions
+      state.archivedIds = bootstrap.sessions?.archivedSessionIds || state.archivedIds
+      applyAlerts(bootstrap.approvals, bootstrap.questions)
+      if (state.view === 'sessions') renderSessions()
+    } catch {
+      /* offline: the next poll retries */
+    }
+  }
+}
+
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) refreshGoalActivation()
+  if (!document.hidden) resumeFromBackground()
 })
+window.addEventListener('focus', () => resumeFromBackground())
+window.addEventListener('pageshow', () => resumeFromBackground())
 setInterval(() => {
   if (!document.hidden) refreshGoalActivation()
+  // Safety net for a silently dead SSE connection: approvals are short-lived
+  // (150s), so a 15s HTTP check guarantees a pending one cannot be missed.
+  if (!document.hidden) refreshAlerts({ announce: true })
   if (state.view === 'sessions' && !document.hidden) {
     // keep the list fresh without a full reload
     api('/api/bootstrap')
       .then((bootstrap) => {
         state.sessions = bootstrap.sessions?.items || state.sessions
-        state.approvals = bootstrap.approvals || state.approvals
+        applyAlerts(bootstrap.approvals, bootstrap.questions)
         if (state.view === 'sessions') renderSessions()
       })
       .catch(() => {})

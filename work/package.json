@@ -1,6 +1,6 @@
 {
   "name": "dsh-pec-cn",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "dsh-PEC 的非官方增强版（fork）：手机网关 + 手机端扫码/拍照/文件上传/排队消息/额度面板 + 请求来源安全加固。基于 dsh-PEC v2.0.6（MIT）。",
   "license": "MIT",
   "upstream": {
@@ -31,7 +31,13 @@
   "files": [
     "index.js",
     "client.js",
-    "lib/*.js",
+    "lib/approvals.js",
+    "lib/dsh.js",
+    "lib/gateway.js",
+    "lib/questions.js",
+    "lib/security.js",
+    "lib/state.js",
+    "lib/tunnel.js",
     "web/**",
     "cordis.patch.yml",
     "locale/*.json",
