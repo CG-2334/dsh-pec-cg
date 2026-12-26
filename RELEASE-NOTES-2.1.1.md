@@ -50,7 +50,7 @@
 **npm（推荐）**
 
 ```bash
-dsh plugin add dsh-pec-cn
+dsh plugin --profile web add dsh-pec-cn
 ```
 
 **下载 Release 包**
