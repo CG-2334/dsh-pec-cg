@@ -20,3 +20,5 @@ bash tests/device/p2-pair.sh           # 真机配对（需 adb + 手机）
 # 2.1.1 新增
 node tests/security/first-pair-default.mjs   # 首次配对默认必须用配对码
 node tests/web/approval-resume.test.mjs      # 后台/重连后授权提示恢复（需 Chrome）
+
+node tests/release/identity.test.mjs    # 发布身份一致性（客户端注册 id / 根 package.json / 授权声明）
