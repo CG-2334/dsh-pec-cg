@@ -20,6 +20,8 @@
 > **非官方修改版（fork）**：基于 [dsh-PEC](https://github.com/huajikano/dsh-PEC) v2.0.6（MIT）二次开发，
 > 与上游作者无关。原项目版权归 dsh-PEC contributors，本仓库修改同样以 MIT 发布。
 
+> **收录授权 / Listing statement**：This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ---
 
 ## 为什么用它
@@ -78,13 +80,14 @@
 **方式一：npm（推荐）**
 
 ```bash
-dsh plugin add dsh-pec-cn
+dsh plugin --profile web add dsh-pec-cn
 ```
+
+> 把 `web` 换成你实际使用的 profile 名（桌面端常用 `desktop`）。
 
 **方式二：下载 Release 包**
 
-
-1. 解压发布包（`dsh-pec-cn-2.1.0.zip`）得到 `dsh-pec-cn/` 目录；
+1. 解压发布包（`dsh-pec-cn-2.1.2.zip`）得到 `dsh-pec-cn/` 目录；
 2. DSH 桌面版 →「插件管理」→「安装本地目录」→ 选中该目录；
 3. 启用插件，打开「设置 → 手机连接」，记下二维码（或 6 位配对码）；
 4. 手机扫码配对，或在 App / 浏览器里手动输入地址 + 配对码（每台手机首次连接都需要配对码）。
