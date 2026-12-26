@@ -1,0 +1,6 @@
+- insert:
+    - id: dsh-pec-cn
+      name: dsh-pec-cn
+      config:
+        port: 7317
+        autoPair: true
