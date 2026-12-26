@@ -64,6 +64,7 @@ for (const entry of fs.readdirSync(path.join(work, 'lib'))) {
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(stage, 'LICENSE'))
 fs.copyFileSync(path.join(root, 'THIRD-PARTY-NOTICES.md'), path.join(stage, 'THIRD-PARTY-NOTICES.md'))
 fs.copyFileSync(path.join(root, 'README-USER.md'), path.join(stage, 'README.md'))
+fs.copyFileSync(path.join(root, 'USAGE.md'), path.join(stage, 'USAGE.md'))
 
 // 插件身份：本地仓库沿用 dsh-pec（profile 里已按这个名字加载），发布包改成 dsh-pec-cn，
 // 否则加载器会去解析官方的 dsh-pec 包。
@@ -73,6 +74,16 @@ if (fs.existsSync(patchPath)) {
   fs.writeFileSync(patchPath, fs.readFileSync(patchPath, 'utf8')
     .replace(/(id:\s*)dsh-pec\b/g, '$1' + PLUGIN_NAME)
     .replace(/(name:\s*)dsh-pec\b/g, '$1' + PLUGIN_NAME))
+}
+
+// 客户端模块的注册 id 必须等于包名（dsh-pec-cn）。DSH 客户端加载器按包名找注册项，
+// 不一致会报 "loaded without registering" —— 设置里的「手机连接」面板不会出现。
+const clientPath = path.join(stage, 'client.js')
+if (fs.existsSync(clientPath)) {
+  const clientSource = fs.readFileSync(clientPath, 'utf8')
+  const rewritten = clientSource.replace(/(__ModuleLoader__\.load\(\{\s*id:\s*)'dsh-pec'/, "$1'dsh-pec-cn'")
+  if (rewritten === clientSource) throw new Error('client.js: client module id not rewritten')
+  fs.writeFileSync(clientPath, rewritten)
 }
 
 // 清单：发布包里到底有什么
