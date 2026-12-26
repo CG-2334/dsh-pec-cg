@@ -1,0 +1,71 @@
+{
+  "name": "dsh-pec-cn",
+  "version": "2.1.2",
+  "description": "dsh-PEC 的非官方增强版（fork）：手机网关 + 手机端扫码/拍照/文件上传/排队消息/额度面板 + 请求来源安全加固。基于 dsh-PEC v2.0.6（MIT）。",
+  "license": "MIT",
+  "type": "module",
+  "main": "./work/index.js",
+  "exports": {
+    ".": "./work/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./work/locale/*.json",
+    "./icon": "./work/icon.svg"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0"
+  },
+  "optionalDependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CG-2334/dsh-pec-cg.git"
+  },
+  "homepage": "https://github.com/CG-2334/dsh-pec-cg#readme",
+  "bugs": {
+    "url": "https://github.com/CG-2334/dsh-pec-cg/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "phone",
+    "remote",
+    "gateway"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "files": [
+    "work/index.js",
+    "work/client.js",
+    "work/lib/approvals.js",
+    "work/lib/dsh.js",
+    "work/lib/gateway.js",
+    "work/lib/questions.js",
+    "work/lib/security.js",
+    "work/lib/state.js",
+    "work/lib/tunnel.js",
+    "work/web/**",
+    "work/locale/*.json",
+    "work/icon.svg",
+    "work/detail",
+    "work/screenshots.json",
+    "client.js",
+    "cordis.patch.yml",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "README.md",
+    "USAGE.md"
+  ]
+}
